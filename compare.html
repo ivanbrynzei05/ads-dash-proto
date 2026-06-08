@@ -7,11 +7,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="app.css" />
-<link rel="stylesheet" href="skins.css" />
+
+<!-- global tokens, reset, base -->
+<link rel="stylesheet" href="styles/tokens.css" />
+<!-- layout: shell, sidebar, topbar -->
+<link rel="stylesheet" href="src/app/app.css" />
+<!-- ui primitives -->
+<link rel="stylesheet" href="src/ui/button/button.css" />
+<link rel="stylesheet" href="src/ui/input/input.css" />
+<link rel="stylesheet" href="src/ui/chip/chip.css" />
+<link rel="stylesheet" href="src/ui/switch/switch.css" />
+<link rel="stylesheet" href="src/ui/dropdown/dropdown.css" />
+<link rel="stylesheet" href="src/ui/card/card.css" />
+<link rel="stylesheet" href="src/ui/table/table.css" />
+<!-- pages -->
+<link rel="stylesheet" href="src/pages/dashboard/dashboard.css" />
+<link rel="stylesheet" href="src/pages/campaigns/campaigns.css" />
+<!-- skin overrides: iOS / Swiss design variants -->
+<link rel="stylesheet" href="styles/skins.css" />
 <style>
   html, body { height: 100%; }
-  /* keep dropdown menus from spilling weirdly inside artboards */
   .dc-artboard .dd-menu { position: absolute; }
 </style>
 </head>
@@ -23,11 +38,13 @@
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 
 <script src="data.js"></script>
-<script type="text/babel" src="ui.jsx"></script>
-<script type="text/babel" src="dashboard.jsx"></script>
-<script type="text/babel" src="campaigns.jsx"></script>
-<script type="text/babel" src="statistics.jsx"></script>
-<script type="text/babel" src="design-canvas.jsx"></script>
-<script type="text/babel" src="compare.jsx"></script>
+<script type="text/babel" src="src/ui/icon/icon.jsx"></script>
+<script type="text/babel" src="src/ui/formatters/formatters.jsx"></script>
+<script type="text/babel" src="src/ui/dropdown/dropdown.jsx"></script>
+<script type="text/babel" src="src/pages/dashboard/dashboard.jsx"></script>
+<script type="text/babel" src="src/pages/campaigns/campaigns.jsx"></script>
+<script type="text/babel" src="src/pages/statistics/statistics.jsx"></script>
+<script type="text/babel" src="devtools/design-canvas.jsx"></script>
+<script type="text/babel" src="src/pages/compare/compare.jsx"></script>
 </body>
 </html>

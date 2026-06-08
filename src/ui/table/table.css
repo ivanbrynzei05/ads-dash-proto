@@ -1,0 +1,95 @@
+/* ============================ TABLE ============================ */
+.tbl-wrap {
+    flex: 1;
+    overflow: auto;
+    background: var(--surface);
+}
+table.tbl {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: max-content;
+    min-width: 100%;
+    font-size: var(--row-fs);
+}
+.tbl th,
+.tbl td {
+    padding: var(--row-py) 14px;
+    text-align: right;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+}
+.tbl thead th {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--surface-2);
+    color: var(--text-3);
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid var(--border);
+}
+.tbl thead th:hover {
+    color: var(--text);
+}
+.th-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    justify-content: flex-end;
+}
+.sort-ind {
+    opacity: 0.35;
+    display: inline-flex;
+}
+.sort-ind.active {
+    opacity: 1;
+    color: var(--accent);
+}
+.tbl td.emph,
+.tbl th.emph {
+    background: color-mix(in oklab, var(--accent) 7%, transparent);
+}
+.tbl tbody tr:hover td {
+    background: var(--hover);
+}
+.tbl tbody tr:hover td.emph {
+    background: color-mix(in oklab, var(--accent) 12%, transparent);
+}
+
+/* sticky left columns */
+.col-check {
+    left: 0;
+}
+.col-toggle {
+    left: 44px;
+}
+.col-name {
+    left: 96px;
+    text-align: left !important;
+    min-width: 250px;
+}
+.tbl .sticky-l {
+    position: sticky;
+    z-index: 2;
+    background: var(--surface);
+}
+.tbl thead .sticky-l {
+    z-index: 4;
+    background: var(--surface-2);
+}
+.tbl tbody tr:hover .sticky-l {
+    background: var(--hover);
+}
+.col-name.shadow::after,
+.col-name-h.shadow::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -14px;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.05), transparent);
+    pointer-events: none;
+}

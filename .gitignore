@@ -1,0 +1,15 @@
+# OS junk
+.DS_Store
+
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Local tooling / editor state
+.vscode/
+.claude/
+.design-canvas.state.json
+
+# Old duplicate working copy
+analitics panel (4)/

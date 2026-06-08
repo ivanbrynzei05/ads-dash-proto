@@ -3,14 +3,31 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Аналітика реклами — панель</title>
+        <title>AdsMetry — панель аналітики</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
             href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap"
             rel="stylesheet"
         />
-        <link rel="stylesheet" href="app.css" />
+
+        <!-- global tokens, reset, base -->
+        <link rel="stylesheet" href="styles/tokens.css" />
+        <!-- layout: shell, sidebar, topbar -->
+        <link rel="stylesheet" href="src/app/app.css" />
+        <!-- ui primitives -->
+        <link rel="stylesheet" href="src/ui/button/button.css" />
+        <link rel="stylesheet" href="src/ui/input/input.css" />
+        <link rel="stylesheet" href="src/ui/chip/chip.css" />
+        <link rel="stylesheet" href="src/ui/switch/switch.css" />
+        <link rel="stylesheet" href="src/ui/dropdown/dropdown.css" />
+        <link rel="stylesheet" href="src/ui/card/card.css" />
+        <link rel="stylesheet" href="src/ui/table/table.css" />
+        <!-- pages -->
+        <link rel="stylesheet" href="src/pages/dashboard/dashboard.css" />
+        <link rel="stylesheet" href="src/pages/campaigns/campaigns.css" />
+        <link rel="stylesheet" href="src/loaders/loaders.css" />
+        <link rel="stylesheet" href="src/pages/onboarding/onboarding.css" />
     </head>
     <body>
         <div id="root"></div>
@@ -32,14 +49,16 @@
         ></script>
 
         <script src="data.js"></script>
-        <script type="text/babel" src="tweaks-panel.jsx"></script>
-        <script type="text/babel" src="ui.jsx"></script>
-        <script type="text/babel" src="loaders.jsx"></script>
-        <script type="text/babel" src="dashboard.jsx"></script>
-        <script type="text/babel" src="campaigns.jsx"></script>
-        <script type="text/babel" src="statistics.jsx"></script>
-        <script type="text/babel" src="onboarding-sections.jsx"></script>
-        <script type="text/babel" src="onboarding.jsx"></script>
-        <script type="text/babel" src="app.jsx"></script>
+        <script type="text/babel" src="src/tweaks-panel/tweaks-panel.jsx"></script>
+        <script type="text/babel" src="src/ui/icon/icon.jsx"></script>
+        <script type="text/babel" src="src/ui/formatters/formatters.jsx"></script>
+        <script type="text/babel" src="src/ui/dropdown/dropdown.jsx"></script>
+        <script type="text/babel" src="src/loaders/loaders.jsx"></script>
+        <script type="text/babel" src="src/pages/dashboard/dashboard.jsx"></script>
+        <script type="text/babel" src="src/pages/campaigns/campaigns.jsx"></script>
+        <script type="text/babel" src="src/pages/statistics/statistics.jsx"></script>
+        <script type="text/babel" src="src/pages/onboarding/onboarding-sections.jsx"></script>
+        <script type="text/babel" src="src/pages/onboarding/onboarding.jsx"></script>
+        <script type="text/babel" src="src/app/app.jsx"></script>
     </body>
 </html>

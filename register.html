@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>AdsMetry — Реєстрація</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <!-- global tokens (accent, surfaces, shadows, radius) — same source the app shell uses -->
+        <link rel="stylesheet" href="styles/tokens.css" />
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                font-family: var(--sans);
+                color: var(--text);
+                min-height: 100vh;
+                display: grid;
+                place-items: center;
+                padding: 26px;
+                background:
+                    radial-gradient(
+                        120% 90% at 12% 8%,
+                        color-mix(in oklab, var(--accent) 9%, transparent),
+                        transparent 55%
+                    ),
+                    radial-gradient(
+                        120% 90% at 92% 96%,
+                        oklch(0.93 0.05 16 / 0.7),
+                        transparent 55%
+                    ),
+                    var(--bg);
+            }
+
+            /* shell card */
+            .login {
+                width: min(1180px, 100%);
+                height: min(760px, calc(100vh - 52px));
+                display: grid;
+                grid-template-columns: 1.05fr 1fr;
+                gap: 0;
+                background: var(--surface);
+                border-radius: 26px;
+                overflow: hidden;
+                box-shadow: var(--shadow-lg);
+                border: 1px solid var(--border);
+            }
+
+            /* ---------------- LEFT: form ---------------- */
+            .login-left {
+                display: flex;
+                flex-direction: column;
+                padding: 34px 56px;
+                overflow: auto;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .brand img {
+                width: 30px;
+                height: 26px;
+            }
+            .brand-name {
+                font-size: 19px;
+                font-weight: 800;
+                letter-spacing: -0.03em;
+            }
+            .brand-name span {
+                color: var(--accent);
+            }
+
+            .form-wrap {
+                margin: auto 0;
+                width: 100%;
+                max-width: 380px;
+                align-self: center;
+            }
+
+            /* decorative grid behind the hero icon — compact, symmetric, fades at the edges */
+            .hero-deco {
+                position: relative;
+                height: 92px;
+                margin-bottom: 2px;
+                display: grid;
+                place-items: center;
+            }
+            .hero-grid {
+                position: absolute;
+                inset: 0;
+                background-image:
+                    linear-gradient(
+                        color-mix(in oklab, var(--text) 8%, transparent) 1px,
+                        transparent 1px
+                    ),
+                    linear-gradient(
+                        90deg,
+                        color-mix(in oklab, var(--text) 8%, transparent) 1px,
+                        transparent 1px
+                    );
+                background-size: 30px 30px;
+                background-position: center;
+                -webkit-mask-image: radial-gradient(
+                    ellipse 62% 74% at 50% 50%,
+                    #000 0%,
+                    transparent 75%
+                );
+                mask-image: radial-gradient(
+                    ellipse 62% 74% at 50% 50%,
+                    #000 0%,
+                    transparent 75%
+                );
+            }
+            /* accent cells mirrored left/right around the centre */
+            .hero-cell {
+                position: absolute;
+                width: 26px;
+                height: 26px;
+                border-radius: 6px;
+            }
+            .hero-cell.a {
+                top: 6px;
+                left: calc(50% - 84px);
+                background: color-mix(in oklab, var(--accent) 16%, transparent);
+            }
+            .hero-cell.b {
+                top: 6px;
+                left: calc(50% + 58px);
+                background: color-mix(in oklab, var(--accent) 16%, transparent);
+            }
+            .hero-cell.c {
+                bottom: 6px;
+                left: calc(50% - 58px);
+                background: color-mix(in oklab, var(--accent) 22%, transparent);
+            }
+            .hero-cell.d {
+                bottom: 6px;
+                left: calc(50% + 32px);
+                background: color-mix(in oklab, var(--accent) 22%, transparent);
+            }
+            .hero-mark {
+                position: relative;
+                z-index: 2;
+                width: 48px;
+                height: 48px;
+                border-radius: 14px;
+                display: grid;
+                place-items: center;
+                background: linear-gradient(
+                    160deg,
+                    var(--accent),
+                    color-mix(in oklab, var(--accent) 70%, #6aa0ff)
+                );
+                color: #fff;
+                box-shadow: 0 10px 22px -10px
+                    color-mix(in oklab, var(--accent) 75%, transparent);
+            }
+            .hero-mark::after {
+                content: "";
+                position: absolute;
+                inset: -6px;
+                border-radius: 18px;
+                z-index: -1;
+                background: color-mix(in oklab, var(--accent) 12%, transparent);
+            }
+            .hero-mark svg {
+                width: 23px;
+                height: 23px;
+            }
+            .form-title {
+                text-align: center;
+                font-size: 24px;
+                font-weight: 800;
+                letter-spacing: -0.025em;
+                margin: 2px 0 24px;
+            }
+
+            .field {
+                display: block;
+                margin-bottom: 14px;
+            }
+            .field-lbl {
+                display: block;
+                font-size: 13px;
+                font-weight: 600;
+                margin-bottom: 8px;
+            }
+            .inp-wrap {
+                position: relative;
+                display: flex;
+                align-items: center;
+            }
+            .inp-wrap > svg.lead {
+                position: absolute;
+                left: 14px;
+                color: var(--text-3);
+                pointer-events: none;
+            }
+            .inp {
+                width: 100%;
+                height: 44px;
+                border: none;
+                background: var(--surface-2);
+                border-radius: var(--radius-sm);
+                padding: 0 14px 0 42px;
+                font-family: var(--sans);
+                font-size: 14px;
+                color: var(--text);
+                transition:
+                    background 0.15s,
+                    box-shadow 0.15s;
+            }
+            .inp:hover {
+                background: var(--surface-3);
+            }
+            .inp:focus {
+                outline: none;
+                background: var(--surface);
+                box-shadow: 0 0 0 2px var(--accent);
+            }
+            .inp::placeholder {
+                color: var(--text-3);
+            }
+            .eye {
+                position: absolute;
+                right: 12px;
+                background: none;
+                border: none;
+                color: var(--text-3);
+                cursor: pointer;
+                padding: 6px;
+                display: grid;
+                place-items: center;
+                border-radius: 8px;
+            }
+            .eye:hover {
+                color: var(--text);
+                background: var(--hover);
+            }
+            .pw-err {
+                display: none;
+                text-align: center;
+                color: var(--neg);
+                font-size: 12.5px;
+                font-weight: 600;
+                margin: 14px 0 0;
+            }
+
+            .link {
+                font-size: 13.5px;
+                font-weight: 600;
+                color: var(--accent);
+                text-decoration: none;
+            }
+            .link:hover {
+                text-decoration: underline;
+            }
+
+            .btn-login {
+                width: 100%;
+                height: 46px;
+                border: none;
+                border-radius: var(--radius-sm);
+                cursor: pointer;
+                margin-top: 6px;
+                background: var(--accent);
+                color: var(--accent-fg);
+                font-family: var(--sans);
+                font-size: 14px;
+                font-weight: 600;
+                transition:
+                    background 0.15s,
+                    transform 0.08s;
+            }
+            .btn-login:hover {
+                background: var(--accent-hover);
+            }
+            .btn-login:active {
+                transform: scale(0.98);
+            }
+
+            .divider {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                margin: 15px 0;
+                color: var(--text-3);
+                font-size: 12.5px;
+                font-weight: 500;
+            }
+            .divider::before,
+            .divider::after {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: var(--border);
+            }
+
+            .sso {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .sso-btn {
+                height: 46px;
+                border: none;
+                border-radius: var(--radius-sm);
+                background: var(--surface-2);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                cursor: pointer;
+                font-family: var(--sans);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--text);
+                transition: background 0.15s;
+            }
+            .sso-btn:hover {
+                background: var(--surface-3);
+            }
+
+            .signup {
+                text-align: center;
+                font-size: 13.5px;
+                color: var(--text-2);
+                margin-top: 16px;
+            }
+
+            /* ---------------- RIGHT: showcase ---------------- */
+            .login-right {
+                position: relative;
+                margin: 14px 14px 14px 0;
+                border-radius: 20px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                padding: 44px 44px 36px;
+                background: url("assets/left.png") center / cover no-repeat;
+            }
+            html[data-theme="dark"] .login-right {
+                background: radial-gradient(
+                    110% 80% at 50% 40%,
+                    color-mix(in oklab, var(--accent) 26%, var(--surface-2)),
+                    var(--surface-2)
+                );
+            }
+            .show-title {
+                text-align: center;
+                font-size: 26px;
+                font-weight: 800;
+                letter-spacing: -0.025em;
+                color: var(--text);
+            }
+            .show-title span {
+                color: var(--accent);
+            }
+
+            .orbit {
+                position: relative;
+                flex: 1;
+                margin: 8px 0;
+                min-height: 280px;
+                overflow: hidden;
+            }
+            .ring {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                border-radius: 50%;
+                border: 1.5px solid
+                    color-mix(in oklab, var(--accent) 20%, transparent);
+            }
+            .ring.r1 {
+                width: 170px;
+                height: 170px;
+            }
+            .ring.r2 {
+                width: 290px;
+                height: 290px;
+            }
+            .ring.r3 {
+                width: 410px;
+                height: 410px;
+            }
+            @keyframes floaty {
+                0%,
+                100% {
+                    transform: translate(-50%, -50%);
+                }
+                50% {
+                    transform: translate(-50%, calc(-50% - 9px));
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .badge {
+                    animation: none !important;
+                }
+            }
+
+            .center-logo {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 100px;
+                height: 100px;
+                border-radius: 28px;
+                display: grid;
+                place-items: center;
+                background: linear-gradient(
+                    160deg,
+                    var(--accent),
+                    color-mix(in oklab, var(--accent) 64%, #7aa8ff)
+                );
+                box-shadow: 0 22px 50px -16px
+                    color-mix(in oklab, var(--accent) 78%, transparent);
+                z-index: 5;
+            }
+            .center-logo svg {
+                width: 50px;
+                height: 44px;
+            }
+
+            /* integration badges at fixed scattered positions, gentle float */
+            .badge {
+                position: absolute;
+                transform: translate(-50%, -50%);
+                z-index: 4;
+                width: 58px;
+                height: 58px;
+                border-radius: 18px;
+                background: var(--surface);
+                display: grid;
+                place-items: center;
+                box-shadow: var(--shadow-md);
+                animation: floaty 5s ease-in-out infinite;
+            }
+            .badge svg,
+            .badge .mono {
+                width: 30px;
+                height: 30px;
+            }
+            .mono {
+                display: grid;
+                place-items: center;
+                border-radius: 9px;
+                color: #fff;
+                font-weight: 800;
+                font-size: 13px;
+                letter-spacing: -0.02em;
+            }
+
+            .show-caption {
+                text-align: center;
+                font-size: 14px;
+                line-height: 1.55;
+                color: var(--text-2);
+            }
+            .show-caption b {
+                color: var(--text);
+                font-weight: 700;
+            }
+            .dots {
+                display: flex;
+                gap: 7px;
+                justify-content: center;
+                margin-top: 18px;
+            }
+            .dots i {
+                width: 22px;
+                height: 5px;
+                border-radius: 99px;
+                background: color-mix(in oklab, var(--accent) 25%, transparent);
+            }
+            .dots i.on {
+                width: 30px;
+                background: var(--accent);
+            }
+
+            @media (max-width: 900px) {
+                .login {
+                    grid-template-columns: 1fr;
+                    height: auto;
+                    max-height: none;
+                }
+                .login-right {
+                    display: none;
+                }
+                .login-left {
+                    padding: 36px 28px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="login">
+            <!-- LEFT -->
+            <div class="login-left">
+                <div class="brand">
+                    <img src="logo.svg" alt="AdsMetry" />
+                    <div class="brand-name">Ads<span>Metry</span></div>
+                </div>
+
+                <div class="form-wrap">
+                    <div class="hero-deco">
+                        <div class="hero-grid"></div>
+                        <span class="hero-cell a"></span>
+                        <span class="hero-cell b"></span>
+                        <span class="hero-cell c"></span>
+                        <span class="hero-cell d"></span>
+                        <div class="hero-mark">
+                            <svg
+                                width="26"
+                                height="26"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path
+                                    d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"
+                                ></path>
+                                <polyline points="10 17 15 12 10 7"></polyline>
+                                <line x1="15" y1="12" x2="3" y2="12"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="form-title">Створення акаунту</div>
+
+                    <form onsubmit="return doRegister(event);">
+                        <label class="field">
+                            <span class="field-lbl">Електронна пошта</span>
+                            <span class="inp-wrap">
+                                <svg
+                                    class="lead"
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <rect
+                                        x="2"
+                                        y="4"
+                                        width="20"
+                                        height="16"
+                                        rx="3"
+                                    ></rect>
+                                    <path d="m3 6 9 7 9-7"></path>
+                                </svg>
+                                <input
+                                    class="inp"
+                                    type="email"
+                                    placeholder="Email"
+                                    required
+                                />
+                            </span>
+                        </label>
+
+                        <label class="field">
+                            <span class="field-lbl">Пароль</span>
+                            <span class="inp-wrap">
+                                <svg
+                                    class="lead"
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <rect
+                                        x="4"
+                                        y="11"
+                                        width="16"
+                                        height="10"
+                                        rx="2"
+                                    ></rect>
+                                    <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                                </svg>
+                                <input
+                                    class="inp"
+                                    id="pw"
+                                    type="password"
+                                    placeholder="••••••••••••"
+                                    required
+                                    minlength="6"
+                                />
+                                <button
+                                    class="eye"
+                                    type="button"
+                                    id="eyeBtn"
+                                    aria-label="Показати пароль"
+                                >
+                                    <svg
+                                        width="18"
+                                        height="18"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <path
+                                            d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"
+                                        ></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </span>
+                        </label>
+
+                        <label class="field">
+                            <span class="field-lbl">Підтвердити пароль</span>
+                            <span class="inp-wrap">
+                                <svg
+                                    class="lead"
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <rect
+                                        x="4"
+                                        y="11"
+                                        width="16"
+                                        height="10"
+                                        rx="2"
+                                    ></rect>
+                                    <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                                </svg>
+                                <input
+                                    class="inp"
+                                    id="pw2"
+                                    type="password"
+                                    placeholder="••••••••••••"
+                                    required
+                                    oninput="
+                                        document.getElementById(
+                                            'pwErr',
+                                        ).style.display = 'none'
+                                    "
+                                />
+                                <button
+                                    class="eye"
+                                    type="button"
+                                    id="eyeBtn2"
+                                    aria-label="Показати пароль"
+                                >
+                                    <svg
+                                        width="18"
+                                        height="18"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <path
+                                            d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"
+                                        ></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </span>
+                        </label>
+                        <button class="btn-login" type="submit">
+                            Зареєструватися
+                        </button>
+                    </form>
+
+                    <div class="divider">або зареєструватися через</div>
+                    <div class="sso">
+                        <button
+                            class="sso-btn"
+                            type="button"
+                            title="Google"
+                            onclick="window.location.href = 'index.html'"
+                        >
+                            <svg width="20" height="20" viewBox="0 0 24 24">
+                                <path
+                                    fill="#4285F4"
+                                    d="M23.5 12.3c0-.9-.1-1.7-.2-2.5H12v4.6h6.5a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"
+                                />
+                                <path
+                                    fill="#34A853"
+                                    d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.1-4 1.1-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"
+                                />
+                                <path
+                                    fill="#FBBC05"
+                                    d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"
+                                />
+                                <path
+                                    fill="#EA4335"
+                                    d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1C6.2 6.9 8.9 4.8 12 4.8z"
+                                />
+                            </svg>
+                            <span>Увійти через Google</span>
+                        </button>
+                    </div>
+
+                    <div class="pw-err" id="pwErr">Паролі не збігаються</div>
+
+                    <div class="signup">
+                        Вже є акаунт?
+                        <a class="link" href="login.html">Увійти</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="login-right"></div>
+        </div>
+
+        <script>
+            // reveal/hide password for a given field + toggle button
+            function bindEye(btnId, inputId) {
+                var btn = document.getElementById(btnId),
+                    inp = document.getElementById(inputId);
+                btn.addEventListener("click", function () {
+                    var show = inp.type === "password";
+                    inp.type = show ? "text" : "password";
+                    btn.innerHTML = show
+                        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A9.1 9.1 0 0 1 12 4c6.5 0 10 7 10 7a13.2 13.2 0 0 1-2.2 3M6.6 6.6A13.3 13.3 0 0 0 2 11s3.5 7 10 7a9 9 0 0 0 4.4-1.1M3 3l18 18"/></svg>'
+                        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+                });
+            }
+            bindEye("eyeBtn", "pw");
+            bindEye("eyeBtn2", "pw2");
+
+            function doRegister(e) {
+                e.preventDefault();
+                var p1 = document.getElementById("pw").value,
+                    p2 = document.getElementById("pw2").value;
+                if (p1 !== p2) {
+                    document.getElementById("pwErr").style.display = "block";
+                    document.getElementById("pw2").focus();
+                    return false;
+                }
+                window.location.href = "index.html";
+                return false;
+            }
+        </script>
+    </body>
+</html>

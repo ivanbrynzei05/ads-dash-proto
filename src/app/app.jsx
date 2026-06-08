@@ -64,8 +64,15 @@ function App() {
       {/* SIDEBAR */}
       <aside className="sidebar">
         <div className="brand">
-          <div className="brand-mark">A</div>
-          {!collapsed && <div><div className="brand-name">AdMetric</div><div className="brand-sub">аналітика реклами</div></div>}
+          <div className="brand-mark">
+            <svg viewBox="0 0 95 82" width="21" height="18" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0.541688 75C-1.73613 70.1144 3.76393 61.8856 6.04175 57L26.5234 16.2141C30.3198 8.07137 36.0144 0 46.2645 0C56.5147 0 63.0369 3.85727 66.8333 12L71.3333 22C72.5416 24.5 71.6296 27 67.8333 27H46.2645C38.6718 27 33.4167 43.1715 30 50.5L15.5 79C12 83.5471 5.04174 83 0.541688 75Z" />
+              <rect x="47" y="35" width="31" height="9" rx="4.5" />
+              <path d="M55 56.5C55 54.0147 57.0147 52 59.5 52H82.5C84.9853 52 87 54.0147 87 56.5C87 58.9853 84.9853 61 82.5 61H59.5C57.0147 61 55 58.9853 55 56.5Z" />
+              <rect x="63" y="69" width="32" height="12" rx="5.5" />
+            </svg>
+          </div>
+          {!collapsed && <div><div className="brand-name">Ads<span style={{ color: "var(--accent)" }}>Metry</span></div><div className="brand-sub">аналітика реклами</div></div>}
         </div>
         {!collapsed && <div className="nav-label">Розділи</div>}
         {NAV.map((n) => (

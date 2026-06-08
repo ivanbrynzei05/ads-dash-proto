@@ -1,0 +1,119 @@
+/* ============================ CONTROLS ============================ */
+/* default button = HeroUI "flat" (tonal default) */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+        background 0.15s,
+        color 0.15s,
+        transform 0.1s,
+        box-shadow 0.15s;
+}
+.btn:hover {
+    background: var(--surface-3);
+}
+.btn:active {
+    transform: scale(0.97);
+}
+.btn:focus-visible {
+    outline: none;
+    box-shadow:
+        0 0 0 2px var(--bg),
+        0 0 0 4px var(--accent);
+}
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.btn.primary {
+    background: var(--accent);
+    color: var(--accent-fg);
+}
+.btn.primary:hover {
+    background: var(--accent-hover);
+}
+.btn.ghost {
+    background: transparent;
+}
+.btn.ghost:hover {
+    background: var(--hover);
+}
+.btn.sm {
+    height: 32px;
+    padding: 0 11px;
+    font-size: 12px;
+}
+.icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--surface-2);
+    color: var(--text-2);
+    cursor: pointer;
+    transition:
+        background 0.15s,
+        color 0.15s;
+}
+.icon-btn:hover {
+    background: var(--surface-3);
+    color: var(--text);
+}
+.icon-btn.bare {
+    background: transparent;
+}
+.icon-btn.bare:hover {
+    background: var(--hover);
+}
+
+.seg {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 4px;
+    gap: 2px;
+}
+.seg button {
+    border: none;
+    background: transparent;
+    color: var(--text-2);
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 6px 13px;
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.15s;
+}
+.seg button:hover {
+    color: var(--text);
+}
+.seg button.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+}
+html[data-theme="dark"] .seg button.active {
+    background: var(--surface-3);
+}
+

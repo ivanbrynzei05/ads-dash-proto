@@ -1,0 +1,96 @@
+/* ============================ TOKENS (HeroUI-flavoured) ============================ */
+:root {
+    --accent: #006fee; /* HeroUI primary */
+    --accent-hover: color-mix(in oklab, var(--accent) 86%, black);
+    --accent-weak: color-mix(in oklab, var(--accent) 15%, var(--surface));
+    --accent-fg: #fff;
+
+    --pos: oklch(0.68 0.17 152); /* success #17C964 */
+    --neg: oklch(0.62 0.23 12); /* danger  #F31260 */
+    --warn: oklch(0.79 0.15 78); /* warning #F5A524 */
+    --pos-weak: color-mix(in oklab, var(--pos) 16%, var(--surface));
+    --neg-weak: color-mix(in oklab, var(--neg) 16%, var(--surface));
+
+    --radius: 14px; /* HeroUI large */
+    --radius-sm: calc(var(--radius) - 2px); /* medium */
+    --radius-xs: calc(var(--radius) - 6px); /* small  */
+
+    --row-py: 11px;
+    --row-fs: 13px;
+
+    /* HeroUI shadow-small / medium / large */
+    --shadow-sm:
+        0 0 5px 0 rgb(0 0 0 / 0.02), 0 2px 10px 0 rgb(0 0 0 / 0.06),
+        0 0 1px 0 rgb(0 0 0 / 0.12);
+    --shadow-md:
+        0 0 15px 0 rgb(0 0 0 / 0.03), 0 2px 30px 0 rgb(0 0 0 / 0.08),
+        0 0 1px 0 rgb(0 0 0 / 0.1);
+    --shadow-lg:
+        0 0 30px 0 rgb(0 0 0 / 0.04), 0 30px 60px 0 rgb(0 0 0 / 0.12),
+        0 0 1px 0 rgb(0 0 0 / 0.1);
+
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+    --mono: "Spline Sans Mono", ui-monospace, monospace;
+}
+html[data-theme="light"] {
+    --bg: oklch(0.985 0.001 286); /* zinc-50  */
+    --surface: #ffffff; /* content1 */
+    --surface-2: oklch(0.967 0.001 286); /* zinc-100 / default-100 */
+    --surface-3: oklch(0.92 0.004 286); /* zinc-200 */
+    --border: oklch(0.92 0.004 286); /* zinc-200 */
+    --border-strong: oklch(0.871 0.006 286); /* zinc-300 */
+    --text: oklch(0.23 0.02 250); /* foreground #11181C */
+    --text-2: oklch(0.552 0.016 286); /* zinc-500 */
+    --text-3: oklch(0.705 0.015 286); /* zinc-400 */
+    --hover: oklch(0.967 0.001 286);
+}
+html[data-theme="dark"] {
+    --bg: oklch(0.12 0.004 286); /* near-black */
+    --surface: oklch(0.21 0.006 286); /* zinc-900 content1 */
+    --surface-2: oklch(0.274 0.006 286); /* zinc-800 content2 */
+    --surface-3: oklch(0.33 0.008 286);
+    --border: oklch(0.274 0.006 286); /* zinc-800 divider */
+    --border-strong: oklch(0.37 0.012 286); /* zinc-700 */
+    --text: oklch(0.94 0.003 286); /* #ECEDEE */
+    --text-2: oklch(0.71 0.013 286); /* zinc-400 */
+    --text-3: oklch(0.55 0.016 286); /* zinc-500 */
+    --hover: oklch(0.274 0.006 286);
+    --shadow-sm: 0 0 5px 0 rgb(0 0 0 / 0.2), 0 2px 10px 0 rgb(0 0 0 / 0.44);
+    --shadow-md: 0 0 15px 0 rgb(0 0 0 / 0.24), 0 2px 30px 0 rgb(0 0 0 / 0.5);
+    --shadow-lg: 0 0 30px 0 rgb(0 0 0 / 0.3), 0 30px 60px 0 rgb(0 0 0 / 0.62);
+}
+
+* {
+    box-sizing: border-box;
+}
+html,
+body {
+    margin: 0;
+    height: 100%;
+}
+body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+#root {
+    height: 100vh;
+}
+.num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+}
+::-webkit-scrollbar {
+    height: 11px;
+    width: 11px;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 99px;
+    border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
